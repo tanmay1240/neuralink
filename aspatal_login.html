@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Login - NuraHealth</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f8fb;
+            text-align: center;
+        }
+        .container {
+            width: 30%;
+            margin: 100px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #007BFF;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .btn {
+            background: #007BFF;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .forgot-password {
+            display: block;
+            margin-top: 10px;
+            color: #000000;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Hospital Login</h2>
+        <form id="hospitalLoginForm">
+            <input type="text" id="hospitalID" placeholder="Hospital ID" required>
+            <input type="password" id="hospitalPassword" placeholder="Password" required>
+            <button type="button" class="btn" onclick="loginHospital()">Login</button>
+        </form>
+        <span class="forgot-password" onclick="alert('Password recovery process coming soon!')">Forgot Password?</span>
+    </div>
+
+    <script>
+        function loginHospital() {
+            const hospitalID = document.getElementById("hospitalID").value;
+            const password = document.getElementById("hospitalPassword").value;
+
+            if (hospitalID === "AyurvedicHospital@1975" && password === "1234") { // Replace with actual authentication logic
+                alert("Login Successful!");
+                window.location.href = "hospital-dashboard.html"; // Redirect to dashboard
+            } else {
+                alert("Invalid Hospital ID or Password!");
+            }
+        }
+    </script>
+
+</body>
+</html>

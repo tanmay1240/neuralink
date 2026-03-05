@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Login - NuraHealth</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f8fb;
+        }
+        .header {
+            background-color: #f9fafc;
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: #007BFF;
+            box-shadow: 0 0 10px #040404;
+        }
+        .logo {
+            width: 150px;
+            height: auto;
+        }
+        .login-container, .dashboard-container {
+            width: 300px;
+            margin: 100px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        h2 {
+            color: #007BFF;
+        }
+        h1 {
+            color: #ffffff;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .btn {
+            background: #007BFF;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+        .dashboard-container {
+            display: none;
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+    </head>
+<body>
+    <header>
+    <div class="header">
+        <h1>NeuraHealth</h1>
+    </div>
+    </header>
+    <div>
+        <h2>Our Services</h2>
+        <button class="btn" onclick="window.location.href='symptom-checker.html'">Symptom Checker</button>
+        <button class="btn" onclick="window.location.href='Doctor-Consultation.html'">Doctor Consultation</button>
+        <button class="btn" onclick="window.location.href='CheckAppointment.html'">Check Appointment(s)</button>
+        <button class="btn" onclick="window.location.href='History.html'">Previous Medical History</button>
+        <button class="btn" onclick="window.location.href='patientmanageprofile.html'">Profile Management</button>
+    </div>
+</body>
+</html>

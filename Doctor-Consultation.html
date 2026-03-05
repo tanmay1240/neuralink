@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Consultation - NuraHealth</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f8fb;
+            text-align: center;
+        }
+        .container {
+            width: 50%;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #007BFF;
+        }
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .btn {
+            background: #007BFF;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+        .doctor-list {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e3f2fd;
+            border-radius: 10px;
+        }
+    </style>
+    <script>
+        function showDoctors() {
+            let specialization = document.getElementById('specialization').value;
+            let doctorList = document.getElementById('doctor-list');
+            let doctors = "";
+            
+            if (specialization === "general") {
+                doctors = "Dr. Rajesh Kumar - General Physician\nDr. Anjali Mishra - Family Doctor";
+            } else if (specialization === "neurology") {
+                doctors = "Dr. Neha Sharma - Neurologist\nDr. Rakesh Mehta - Neurology Specialist";
+            } else if (specialization === "ent") {
+                doctors = "Dr. Sunita Joshi - ENT Specialist\nDr. Manish Gupta - Otolaryngologist";
+            } else {
+                doctors = "Please select a specialization.";
+            }
+            
+            doctorList.innerHTML = `<strong>Available Doctors:</strong><br>${doctors.replace(/\n/g, '<br>')}<br><button class='btn' onclick='bookAppointment()'>Book Appointment</button>`;
+        }
+
+        function bookAppointment() {
+            alert("Redirecting to appointment booking page...");
+            window.location.href = "appointment-booking.html";
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Doctor Consultation</h2>
+        <label for="specialization">Choose Specialization:</label>
+        <select id="specialization">
+            <option value="">-- Select --</option>
+            <option value="general">General Physician</option>
+            <option value="neurology">Neurology</option>
+            <option value="ent">ENT Specialist</option>
+        </select>
+        <button class="btn" onclick="showDoctors()">Find Doctors</button>
+        <div class="doctor-list" id="doctor-list"></div>
+    </div>
+</body>
+</html>

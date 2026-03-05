@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NuraHealth - Online Doctor Consultation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f8fb;
+        }
+        header {
+            background-color: #007BFF;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+        }
+        header img {
+            height: 40px;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            text-align: center;
+        }
+        .hero {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .auth-links {
+            display: flex;
+            gap: 15px;
+        }
+        .auth-links a {
+            background: #fff;
+            color: #007BFF;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            border: 1px solid #007BFF;
+        }
+        .emergency-btn {
+            background: red;
+            color: white;
+            padding: 15px 20px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .hospital-list {
+            display: none;
+            background: white;
+            padding: 20px;
+            margin-top: 10px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+    <script>
+        function showHospitals() {
+            document.getElementById('hospital-list').style.display = 'block';
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Neurahealth</h1>
+        <div class="auth-links">
+            <a href="doctor-login.html">Doctor Login</a>
+            <a href="patient-login.html">Patient Login</a>
+            <a href="hospital-login.html">Hospital Login</a>
+        </div>
+    </header>
+    <div class="container">
+        <div class="hero">
+            <h2>Book Appointments with Expert Doctors</h2>
+            <p>Consult with top specialists from the comfort of your home.</p>
+            <button class="emergency-btn" onclick="window.location.href='EmergencyHospitals.html'">Emergency - Find Nearest Hospitals</button>
+            
+        </div>
+    </div>
+    
+</body>
+</html>

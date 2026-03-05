@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Checker - NuraHealth</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f8fb;
+            text-align: center;
+        }
+        .container {
+            width: 50%;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #007BFF;
+        }
+        textarea, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .btn {
+            background: #007BFF;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+        .result-container {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e3f2fd;
+            border-radius: 10px;
+        }
+    </style>
+    <script>
+        function checkSymptoms() {
+            let symptoms = document.getElementById('symptoms').value.toLowerCase();
+            let result = document.getElementById('result');
+            let doctorList = document.getElementById('doctor-list');
+            let advice = "";
+            let doctors = "";
+            
+            if (symptoms.includes("fever") || symptoms.includes("cold")) {
+                advice = " Stay hydrated, and rest well and avoid cold bevereges.";
+                doctors = "Dr. Rajesh Kumar - General Physician, Dr. Aarti Verma - Internal Medicine.";
+            } else if (symptoms.includes("headache")) {
+                advice = "Drink water, and rest in a quiet place.";
+                doctors = "Dr. Neha Sharma - Neurologist, Dr. Rakesh Mehta - General Physician.";
+            } else if (symptoms.includes("sore throat")) {
+                advice = "Gargle with warm salt water, drink herbal tea, and take lozenges for relief.";
+                doctors = "Dr. Sunita Joshi - ENT Specialist, Dr. Manish Gupta - General Physician.";
+            } else if (symptom.includes("Fever and Headache")){
+                advice = "Stay hydrated, consider gentle massage or relaxation techniques and rest well."; 
+                doctors = "Dr. Anjali Mishra - General Physician, Dr. Vikram Singh - Family Doctor.";
+            }
+            else if (symptom.includes("Fever and Sore Throat")){
+                advice = "Have warm water and rest well."; 
+                doctors = "Dr. Anjali Mishra - General Physician, Dr. Vikram Singh - Family Doctor.";
+            }
+            result.innerHTML = `<strong>Advice:</strong> ${advice}`;
+            doctorList.innerHTML = `<strong>Recommended Doctors:</strong><br>${doctors}`;
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Symptom Checker</h2>
+        <label for="symptoms">Enter your symptoms:</label>
+        <textarea id="symptoms" rows="4" placeholder="E.g., fever, headache, sore throat..."></textarea>
+        <button class="btn" onclick="checkSymptoms()">Check</button>
+        <div class="result-container">
+            <p id="result"></p>
+            <p id="doctor-list"></p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Hospitals - NuraHealth</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f8fb;
+            text-align: center;
+        }
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #007BFF;
+        }
+        .hospital-list {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e3f2fd;
+            border-radius: 5px;
+            display: none;
+        }
+        .btn {
+            background: #007BFF;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .help-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            margin-left: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .hospital-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Find Nearest Hospitals</h2>
+        <p>Click the button below to allow location access and find nearby hospitals.</p>
+        <button class="btn" onclick="getLocation()">Find Hospitals</button>
+        <div id="hospital-list" class="hospital-list">
+            <h3>Nearest Hospitals:</h3>
+            <div id="hospitals"></div>
+        </div>
+    </div>
+
+    <script>
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(showHospitals, showError);
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+
+        function showHospitals(position) {
+            const hospitals = [
+                { name: "Regoinal Hospital", distance: "2 km" },
+                { name: "Green Valley Clinic", distance: "3.5 km" },
+                { name: "Ayurvedic Hospital", distance: "5 km" }
+            ];
+
+            document.getElementById('hospital-list').style.display = 'block';
+            const list = document.getElementById('hospitals');
+            list.innerHTML = "";
+
+            hospitals.forEach(hospital => {
+                const hospitalDiv = document.createElement('div');
+                hospitalDiv.classList.add('hospital-item');
+
+                const name = document.createElement('span');
+                name.textContent = `${hospital.name} - ${hospital.distance} away`;
+
+                const helpBtn = document.createElement('button');
+                helpBtn.classList.add('help-btn');
+                helpBtn.textContent = "Ask for Help";
+                helpBtn.onclick = () => requestHelp(hospital.name);
+
+                hospitalDiv.appendChild(name);
+                hospitalDiv.appendChild(helpBtn);
+                list.appendChild(hospitalDiv); 
+            });
+        }
+
+        function requestHelp(hospitalName) {
+            alert(`Help request sent to ${hospitalName}`);
+        }
+
+        function showError(error) {
+            switch(error.code) {
+                case error.PERMISSION_DENIED:
+                    alert("User denied the request for Geolocation.");
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    alert("Location information is unavailable.");
+                    break;
+                case error.TIMEOUT:
+                    alert("The request to get user location timed out.");
+                    break;
+                case error.UNKNOWN_ERROR:
+                    alert("An unknown error occurred.");
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>

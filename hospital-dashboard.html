@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Dashboard - NuraHealth</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f8fb;
+            text-align: center;
+        }
+        .header {
+            background-color: #007BFF;
+            color: white;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .btn {
+            background: #007BFF;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 15px;
+            width: 250px;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .table-container {
+            display: none;
+            overflow-x: auto;
+            margin-top: 20px;
+            padding: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+            font-size: 16px;
+        }
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+        .search-bar {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        .services {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">Hospital Dashboard - NuraHealth</div>
+
+    <div class="container">
+        <h2>Dashboard Options</h2>
+        <button class="btn" onclick="showRecords()">Patient Records</button>
+        <button class="btn" onclick="window.location.href='patientmanageprofile.html'">Profile Management</button>
+        <button class="btn" onclick="showEmergency()">Emergency Notifications</button>
+    </div>
+
+    <div class="container table-container" id="recordsContainer">
+        <h2>Patient Records</h2>
+        <input type="text" class="search-bar" id="searchPatient" placeholder="Search Patient by Name or ID" onkeyup="searchPatient()">
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Diagnosis</th>
+                    <th>Last Visit</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="patientTable">
+                <tr>
+                    <td>001</td>
+                    <td>Rakesh Kumar</td>
+                    <td>45</td>
+                    <td>Diabetes</td>
+                    <td>2024-03-10</td>
+                    <td><button class="btn">View Details</button></td>
+                </tr>
+                <tr>
+                    <td>002</td>
+                    <td>Rajat Sharma</td>
+                    <td>30</td>
+                    <td>Hypertension</td>
+                    <td>2024-02-25</td>
+                    <td><button class="btn">View Details</button></td>
+                </tr>
+                <tr>
+                    <td>004</td>
+                    <td>Rinku Devi</td>
+                    <td>48</td>
+                    <td>Typhoid</td>
+                    <td>2024-03-10</td>
+                    <td><button class="btn">View Details</button></td>
+                </tr>
+                <tr>
+                    <td>005</td>
+                    <td>Rani Kumari</td>
+                    <td>50</td>
+                    <td>Leprosy </td>
+                    <td>2024-02-25</td>
+                    <td><button class="btn">View Details</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="container table-container" id="emergencyContainer" style="display:none;">
+        <h2>Emergency Alerts</h2>
+        <p><strong>Emergency Alert:</strong> A patient requires urgent attention!</p>
+        <button class="btn" onclick="handleEmergency(true)">Accept</button>
+        <button class="btn" onclick="handleEmergency(false)">Deny</button>
+    </div>
+
+    <script>
+        function searchPatient() {
+            let input = document.getElementById("searchPatient").value.toLowerCase();
+            let table = document.getElementById("patientTable");
+            let rows = table.getElementsByTagName("tr");
+            for (let i = 0; i < rows.length; i++) {
+                let cells = rows[i].getElementsByTagName("td");
+                let found = false;
+                for (let j = 0; j < cells.length - 1; j++) {
+                    if (cells[j].innerText.toLowerCase().includes(input)) {
+                        found = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = found ? "" : "none";
+            }
+        }
+
+        function showRecords() {
+            let records = document.getElementById("recordsContainer");
+            records.style.display = (records.style.display === "none" || records.style.display === "") ? "block" : "none";
+        }
+
+        function showEmergency() {
+            let emergency = document.getElementById("emergencyContainer");
+            emergency.style.display = (emergency.style.display === "none" || emergency.style.display === "") ? "block" : "none";
+        }
+
+        function handleEmergency(accepted) {
+            alert(accepted ? "Emergency Accepted!" : "Emergency Denied!");
+            document.getElementById("emergencyContainer").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>

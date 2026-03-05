@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previous Consultations - NuraHealth</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f8fb;
+        }
+        .header {
+            background-color: #007BFF;
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            box-shadow: 0 0 10px #040404;
+        }
+        h1 {
+            color: #ffffff;
+            margin: 0 auto;
+        }
+        .consultations-container {
+            width: 80%;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        h2 {
+            color: #007BFF;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background: #007BFF;
+            color: white;
+        }
+        .btn {
+            background: #007BFF;
+            color: white;
+            cursor: pointer;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header">
+            <h1>Previous Consultations</h1>
+        </div>
+    </header>
+    <div class="consultations-container">
+        <h2>All Previous Consultations</h2>
+        <table>
+            <tr>
+                <th>Patient Name</th>
+                <th>Consultation Date</th>
+                <th>Doctor Name</th>
+                <th>Diagnosis</th>
+                <th>Prescription</th>
+                <th>Action</th>
+            </tr>
+            <tr>
+                <td>Raman Thakur</td>
+                <td>March 10, 2025</td>
+                <td>Dr. Kashayap</td>
+                <td>Flu</td>
+                <td>Paracetamol</td>
+                <td><button class="btn" onclick="viewConsultation()">View</button></td>
+            </tr>
+            <tr>
+                <td>Rakesh Kumar</td>
+                <td>March 5, 2025</td>
+                <td>Dr. Sharma</td>
+                <td>Hypertension</td>
+                <td>Losartan</td>
+                <td><button class="btn" onclick="viewConsultation()">View</button></td>
+            </tr>
+            <tr>
+                <td>Rajni Sharma</td>
+                <td>March 10, 2025</td>
+                <td>Dr. Vikrant</td>
+                <td>Typhoid</td>
+                <td>Cefixime 200 mg</td>
+                <td><button class="btn" onclick="viewConsultation()">View</button></td>
+            </tr>
+            <tr>
+                <td>Phool Kumari</td>
+                <td>March 5, 2025</td>
+                <td>Dr. Harpreet Singh</td>
+                <td>Malaria </td>
+                <td>Chloroquine </td>
+                <td><button class="btn" onclick="viewConsultation()">View</button></td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        function viewConsultation() {
+            alert("Redirecting to consultation details...");
+            window.location.href = "consultation-details.html"; // Change this to the actual consultation details page
+        }
+    </script>
+</body>
+</html>
